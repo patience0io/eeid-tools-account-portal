@@ -1,0 +1,21 @@
+body {
+    margin: 0;
+    background: var(--colorNeutralBackground2);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+}
+
+a {
+    color: var(--colorBrandForegroundLink);
+}
+
+a:hover {
+    color: var(--colorBrandForegroundLinkHover);
+}
+
+code,
+pre {
+    font-family: var(--fontFamilyMonospace);
+}

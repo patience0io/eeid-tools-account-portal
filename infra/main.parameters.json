@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "tenantSubdomain": {
+      "value": "contoso"
+    },
+    "tenantId": {
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    "customDomain": {
+      "value": "login.contoso.com"
+    },
+    "corsAllowedOrigin": {
+      "value": "https://auth.login.contoso.com"
+    },
+    "frontDoorSkuName": {
+      "value": "Standard_AzureFrontDoor"
+    },
+    "enablePasswordChange": {
+      "value": false
+    },
+    "enableWaf": {
+      "value": true
+    },
+    "wafMode": {
+      "value": "Prevention"
+    },
+    "enableManagedWafRules": {
+      "value": false
+    },
+    "deployStaticWebApp": {
+      "value": true
+    },
+    "staticWebAppLocation": {
+      "value": "eastus2"
+    },
+    "staticWebAppSkuName": {
+      "value": "Standard"
+    }
+  }
+}

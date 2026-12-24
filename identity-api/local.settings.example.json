@@ -1,0 +1,22 @@
+{
+    "IsEncrypted": false,
+    "Host": { "LocalHttpPort": 7071, "CORS": "https://auth.<tenant-name>.ciamlogin.com:3000" },
+    "Values": {
+        "FUNCTIONS_WORKER_RUNTIME": "node",
+        "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+        "TENANT_ID": "<external-tenant-id>",
+        "AUTHORITY_HOST": "<tenant-name>.ciamlogin.com",
+        "PORTAL_CLIENT_ID": "<portal-spa-client-id>",
+        "API_CLIENT_ID": "<identity-api-client-id>",
+        "LOCAL_CERTIFICATE_PATH": "identity-api-lab.pem",
+        "TABLE_ENDPOINT": "UseDevelopmentStorage=true",
+        "EMAIL_SENDER": "console",
+        "PORTAL_NAME": "Account Portal (lab)",
+        "EMAIL_TEMPLATE": "elegant",
+        "SUPPORT_CONTACT": "support@contoso.com",
+        "ALLOW_EMAIL_OTP": "false",
+        "SYNC_MAIL": "false",
+        "PASSWORD_CONVERSION": "off",
+        "SUPPORT_EMAIL": "support@contoso.com"
+    }
+}

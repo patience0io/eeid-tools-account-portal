@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Left out of source archives. It describes findings in older commits, all since addressed.
+docs/ADVERSARIAL-REVIEW.md export-ignore
+
+# Private publishing plans and tooling stay out of public source snapshots.
+/maintainer/ export-ignore
+/maintainer/** export-ignore

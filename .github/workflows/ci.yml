@@ -1,0 +1,152 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check for secrets, real tenants and unpublished files
+        shell: pwsh
+        run: ./.github/scripts/Test-PublicContent.ps1 -Path .
+
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Rehearse source promotion offline
+        if: ${{ github.event.repository.private && hashFiles('maintainer/tests/Publish-PublicSnapshot.Tests.ps1') != '' }}
+        shell: pwsh
+        run: |
+          $result = Invoke-Pester ./maintainer/tests/Publish-PublicSnapshot.Tests.ps1 -PassThru
+          if ($result.FailedCount -or $result.PassedCount -lt 6) { throw 'Snapshot tests failed' }
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check dependencies for known vulnerabilities
+        run: npm audit --audit-level=high
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Test registration automation offline
+        shell: pwsh
+        run: |
+          $result = Invoke-Pester ./scripts/Registration.Tests.ps1 -PassThru
+          if ($result.FailedCount -or $result.PassedCount -lt 12) { throw 'Registration tests failed' }
+          $result = Invoke-Pester ./scripts/IdentityApi.Tests.ps1 -PassThru
+          if ($result.FailedCount -or $result.PassedCount -lt 7) { throw 'Identity API registration tests failed' }
+          $result = Invoke-Pester ./scripts/PasswordConversion.Tests.ps1 -PassThru
+          if ($result.FailedCount -or $result.PassedCount -lt 14) { throw 'Password conversion tests failed' }
+
+      - name: Verify production build and SWA CSP output
+        env:
+          VITE_CLIENT_ID: 11111111-2222-3333-4444-555555555555
+          VITE_TENANT_ID: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+          VITE_TENANT_NAME: contoso
+          VITE_CUSTOM_DOMAIN: login.contoso.com
+          VITE_APP_ORIGIN: https://auth.login.contoso.com
+          VITE_USE_LOCAL_PROXY: 'false'
+        run: |
+          npm run build
+          grep -q "https://login.contoso.com" build/staticwebapp.config.json
+          if grep -q "__AUTH_ORIGIN__" build/staticwebapp.config.json; then
+            echo "CSP placeholder was not replaced"; exit 1
+          fi
+          if grep -rq "User\.ReadWrite" build/assets; then
+            echo "Profile editing is in the default build"; exit 1
+          fi
+
+          # The licenses of this project, Microsoft's sample and the bundled packages ship with the build.
+          for text in "Microsoft Public License" "Copyright (c) 2024 Azure Samples" "@azure/msal-browser" "react-dom" "bootstrap"; do
+            grep -qF "$text" build/licenses.txt || { echo "licenses.txt is missing $text"; exit 1; }
+          done
+
+          # A brand ramp in the branding folder must reach the stylesheet.
+          node -e 'console.log(JSON.stringify(Object.fromEntries(Array.from({ length: 16 }, (_, i) => [(i + 1) * 10, "#5a2" + (100 + i)]))))' > branding/styling.json
+          npm run build
+          grep -rq "colorBrandBackground:#5a2107" build/assets
+          rm branding/styling.json
+
+          # features.profilePage: true must bring profile editing back.
+          sed -i 's/profilePage: false/profilePage: true/' src/config/portalConfig.js
+          npm run build
+          grep -rq "User\.ReadWrite" build/assets
+
+          # The identity page is off by default and must refuse to build without its settings.
+          if ls build/assets/IdentityPage-*.js 2>/dev/null; then
+            echo "The identity page is present while disabled"; exit 1
+          fi
+          sed -i 's/identityChange: false/identityChange: true/' src/config/portalConfig.js
+          if npm run build; then echo "Built without identity API settings"; exit 1; fi
+          VITE_IDENTITY_API_ORIGIN=https://identity.contoso.com \
+          VITE_IDENTITY_API_CLIENT_ID=99999999-2222-3333-4444-555555555555 npm run build
+          ls build/assets/IdentityPage-*.js
+          grep -q "https://identity.contoso.com" build/staticwebapp.config.json
+
+      - name: Build the portal with each deployment's settings
+        env:
+          VITE_CLIENT_ID: 11111111-2222-3333-4444-555555555555
+          VITE_TENANT_ID: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+          VITE_TENANT_NAME: contoso
+          VITE_CUSTOM_DOMAIN: login.contoso.com
+          VITE_APP_ORIGIN: https://auth.login.contoso.com
+          VITE_USE_LOCAL_PROXY: 'false'
+          VITE_IDENTITY_API_ORIGIN: https://identity.contoso.com
+          VITE_IDENTITY_API_CLIENT_ID: 99999999-2222-3333-4444-555555555555
+        run: |
+          for folder in deploy/*/; do
+            echo "$folder"
+            cp "$folder/portalConfig.js" src/config/portalConfig.js
+            npm run build
+          done
+
+  identity-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: identity-api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: identity-api/package-lock.json
+
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test
+
+  validate-bicep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compile Bicep templates
+        run: az bicep build --file infra/main.bicep --outfile /tmp/main.json

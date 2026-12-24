@@ -1,0 +1,153 @@
+/* Gives the Bootstrap dialogs, alerts and toasts the same Fluent tokens as the rest of the portal. */
+:root {
+    --bs-body-bg: var(--colorNeutralBackground1);
+    --bs-body-color: var(--colorNeutralForeground1);
+    --bs-body-font-family: var(--fontFamilyBase);
+    --bs-body-font-size: var(--fontSizeBase300);
+    --bs-heading-color: var(--colorNeutralForeground1);
+    --bs-secondary-color: var(--colorNeutralForeground3);
+    --bs-border-color: var(--colorNeutralStroke1);
+    --bs-border-color-translucent: var(--colorNeutralStroke2);
+    --bs-border-radius: var(--borderRadiusMedium);
+    --bs-border-radius-sm: var(--borderRadiusMedium);
+    --bs-border-radius-lg: var(--brand-card-radius, var(--borderRadiusXLarge));
+    --bs-btn-close-filter: var(--brand-icon-filter);
+    --bs-form-invalid-color: var(--colorStatusDangerForeground1);
+    --bs-form-invalid-border-color: var(--colorStatusDangerBorder2);
+    --bs-info-text-emphasis: var(--colorNeutralForeground1);
+    --bs-info-bg-subtle: var(--colorBrandBackground2);
+    --bs-info-border-subtle: var(--colorBrandStroke2);
+    --bs-warning-text-emphasis: var(--colorStatusWarningForeground1);
+    --bs-warning-bg-subtle: var(--colorStatusWarningBackground1);
+    --bs-warning-border-subtle: var(--colorStatusWarningBorder1);
+    --bs-danger-text-emphasis: var(--colorStatusDangerForeground1);
+    --bs-danger-bg-subtle: var(--colorStatusDangerBackground1);
+    --bs-danger-border-subtle: var(--colorStatusDangerBorder1);
+}
+
+.btn {
+    --bs-btn-font-size: var(--fontSizeBase300);
+    --bs-btn-font-weight: var(--fontWeightSemibold);
+    --bs-btn-border-radius: var(--brand-button-radius, var(--borderRadiusMedium));
+    --bs-btn-padding-y: 5px;
+    --bs-btn-padding-x: 12px;
+    min-height: 32px;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--brand-button-text, var(--colorNeutralForegroundOnBrand));
+    --bs-btn-bg: var(--brand-button-background, var(--colorBrandBackground));
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: var(--brand-button-hover, var(--colorBrandBackgroundHover));
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--bs-btn-color);
+    --bs-btn-active-bg: var(--brand-button-pressed, var(--colorBrandBackgroundPressed));
+    --bs-btn-active-border-color: transparent;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+    --bs-btn-color: var(--brand-secondary-text, var(--colorNeutralForeground1));
+    --bs-btn-bg: var(--brand-secondary-background, var(--colorNeutralBackground1));
+    --bs-btn-border-color: var(--brand-secondary-border, var(--colorNeutralStroke1));
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: var(--colorNeutralBackground1Hover);
+    --bs-btn-hover-border-color: var(--bs-btn-border-color);
+    --bs-btn-active-color: var(--bs-btn-color);
+    --bs-btn-active-bg: var(--colorNeutralBackground1Pressed);
+    --bs-btn-active-border-color: var(--bs-btn-border-color);
+}
+
+.btn-danger {
+    --bs-btn-color: var(--colorNeutralForegroundOnBrand);
+    --bs-btn-bg: var(--colorStatusDangerBackground3);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: var(--colorStatusDangerBackground3Hover);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--bs-btn-color);
+    --bs-btn-active-bg: var(--colorStatusDangerBackground3Pressed);
+    --bs-btn-active-border-color: transparent;
+}
+
+.btn:disabled {
+    --bs-btn-disabled-color: var(--colorNeutralForegroundDisabled);
+    --bs-btn-disabled-bg: var(--colorNeutralBackgroundDisabled);
+    --bs-btn-disabled-border-color: var(--colorNeutralStrokeDisabled);
+    --bs-btn-disabled-opacity: 1;
+}
+
+.btn:focus-visible,
+.btn-close:focus-visible,
+.form-check-input:focus-visible {
+    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.form-control {
+    border-color: var(--colorNeutralStroke1);
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--brand-input-radius, var(--borderRadiusMedium));
+    font-size: inherit;
+}
+
+.form-control:focus {
+    border-color: var(--colorCompoundBrandStroke);
+    outline: 1px solid var(--colorCompoundBrandStroke);
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: var(--colorNeutralForeground3);
+}
+
+.form-label {
+    font-weight: var(--fontWeightSemibold);
+}
+
+.form-check-input {
+    border-color: var(--colorNeutralStrokeAccessible);
+}
+
+.form-check-input:checked {
+    border-color: var(--colorCompoundBrandBackground);
+    background-color: var(--colorCompoundBrandBackground);
+}
+
+.modal {
+    --bs-modal-box-shadow: var(--shadow64);
+    --bs-modal-border-color: var(--colorTransparentStroke);
+    --bs-modal-header-border-width: 0;
+    --bs-modal-footer-border-width: 0;
+    --bs-modal-padding: 24px;
+    --bs-modal-header-padding: 20px 24px 0;
+    --bs-modal-header-padding-x: 24px;
+    --bs-modal-header-padding-y: 20px;
+}
+
+.modal-title {
+    font-size: var(--fontSizeBase500);
+    font-weight: var(--fontWeightSemibold);
+}
+
+.modal-content {
+    box-shadow: var(--bs-modal-box-shadow);
+}
+
+.modal-footer {
+    padding: 0 20px 20px;
+}
+
+.toast {
+    --bs-toast-bg: var(--colorNeutralBackground1);
+    --bs-toast-border-color: var(--colorTransparentStroke);
+    --bs-toast-box-shadow: var(--shadow8);
+    --bs-toast-header-bg: transparent;
+    --bs-toast-header-color: var(--colorNeutralForeground1);
+}
+
+.text-warning {
+    color: var(--colorStatusWarningForeground3) !important;
+}

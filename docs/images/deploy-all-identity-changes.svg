@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 682" role="img" aria-labelledby="t d">
+  <title id="t">Profile and all identity changes deployment</title>
+  <desc id="d">Everything in the other deployments, plus password changes through Front Door and an identity API behind its own Front Door endpoint and WAF. That API can change every user in the tenant.</desc>
+  <style>
+    text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #242424; }
+    .page { fill: #ffffff; stroke: #d1d1d1; }
+    .zone { fill: #f5f5f5; stroke: #d1d1d1; }
+    .zone-opt { fill: #faf7fd; stroke: #7a4fb5; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .zone-title { font-size: 14px; font-weight: 600; fill: #616161; }
+    .title-opt { fill: #6b3fa8; }
+    .yours { fill: #ebf3fc; stroke: #0f6cbd; stroke-width: 1.5; }
+    .ms { fill: #ffffff; stroke: #8a8a8a; }
+    .opt { fill: #f3ecfa; stroke: #7a4fb5; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .guard { fill: #e7f5e7; stroke: #107c10; }
+    .guard-opt { fill: #ffffff; stroke: #107c10; stroke-dasharray: 5 3; }
+    .name { font-weight: 600; font-size: 15px; }
+    .note { font-size: 13px; fill: #616161; }
+    .chip { font-size: 13px; fill: #0b5a0b; }
+    .line { fill: none; stroke: #424242; stroke-width: 1.6; marker-end: url(#arrow); }
+    .line-opt { fill: none; stroke: #7a4fb5; stroke-width: 1.6; stroke-dasharray: 6 4; marker-end: url(#arrow-opt); }
+    .line-all { fill: none; stroke: #c4460b; stroke-width: 3; marker-end: url(#arrow-all); }
+    .line-plain { fill: none; stroke: #7a4fb5; stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .warn { fill: #a83a08; font-weight: 600; }
+    .label-opt { fill: #6b3fa8; }
+    .h { fill: #424242; } .h-opt { fill: #7a4fb5; } .h-all { fill: #c4460b; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f0f0; }
+      .page { fill: #1f1f1f; stroke: #525252; } .zone { fill: #292929; stroke: #525252; }
+      .zone-opt { fill: #28232f; stroke: #b99be0; } .zone-title, .note { fill: #c7c7c7; }
+      .title-opt, .label-opt { fill: #cdb4ee; } .yours { fill: #10304d; stroke: #62abf5; }
+      .ms { fill: #333333; stroke: #a0a0a0; } .opt { fill: #37294a; stroke: #b99be0; }
+      .guard { fill: #14361a; stroke: #6cc06c; } .guard-opt { fill: #1f1f1f; stroke: #6cc06c; } .chip { fill: #a5dba5; }
+      .line { stroke: #d6d6d6; } .line-opt, .line-plain { stroke: #b99be0; } .line-all { stroke: #f7894a; } .warn { fill: #ffa470; }
+      .h { fill: #d6d6d6; } .h-opt { fill: #b99be0; } .h-all { fill: #f7894a; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="h" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrow-opt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="h-opt" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrow-all" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="h-all" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="page" x="0.5" y="0.5" width="999" height="681" rx="10"/>
+
+  <!-- Zones -->
+  <rect class="zone" x="15" y="20" width="175" height="590" rx="10"/>
+  <text class="zone-title" x="27" y="40">Customer&#x27;s browser</text>
+  <rect class="zone" x="330" y="20" width="382" height="242" rx="10"/>
+  <text class="zone-title" x="342" y="40">Your Azure subscription</text>
+  <rect class="zone" x="330" y="350" width="382" height="260" rx="10"/>
+  <text class="zone-title" x="342" y="370">Your Azure subscription: identity API</text>
+  <rect class="zone" x="752" y="72" width="233" height="272" rx="10"/>
+  <text class="zone-title" x="764" y="92">External tenant (Microsoft)</text>
+  <rect class="zone" x="752" y="428" width="233" height="92" rx="10"/>
+  <text class="zone-title" x="764" y="448">Workforce tenant</text>
+
+  <!-- Browser -->
+  <rect class="yours" x="30" y="58" width="145" height="532" rx="6"/>
+  <text class="name" x="102.5" y="278.0" text-anchor="middle">Account portal</text>
+  <text class="note" x="102.5" y="295.0" text-anchor="middle">Static files,</text>
+  <text class="note" x="102.5" y="312.0" text-anchor="middle">no server of its own</text>
+  <text class="note" x="102.5" y="329.0" text-anchor="middle"></text>
+  <text class="note" x="102.5" y="346.0" text-anchor="middle">Holds only the</text>
+  <text class="note" x="102.5" y="363.0" text-anchor="middle">customer&#x27;s own</text>
+  <text class="note" x="102.5" y="380.0" text-anchor="middle">tokens, in this tab</text>
+
+  <!-- Your Azure resources -->
+  <rect class="yours" x="348" y="52" width="212" height="52" rx="6"/>
+  <text class="name" x="454.0" y="74.5" text-anchor="middle">Static Web Apps</text>
+  <text class="note" x="454.0" y="91.5" text-anchor="middle">Portal files, security headers</text>
+  <rect class="yours" x="574" y="52" width="122" height="52" rx="6"/>
+  <text class="name" x="635.0" y="74.5" text-anchor="middle">Log Analytics</text>
+  <text class="note" x="635.0" y="91.5" text-anchor="middle">Metrics, WAF logs</text>
+  <rect class="yours" x="348" y="122" width="348" height="124" rx="6"/>
+  <text class="name" x="362" y="146">Azure Front Door</text>
+  <text class="note" x="362" y="164">login.contoso.com, your sign-in domain</text>
+  <rect class="guard" x="362" y="178" width="160" height="54" rx="6"/>
+  <text class="chip" x="442" y="200" text-anchor="middle">WAF (blocking)</text>
+  <text class="chip" x="442" y="218" text-anchor="middle">Rate limit, methods</text>
+  <rect class="guard" x="534" y="178" width="150" height="54" rx="6"/>
+  <text class="chip" x="609" y="200" text-anchor="middle">Passkey API route</text>
+  <text class="chip" x="609" y="218" text-anchor="middle">CORS: portal only</text>
+
+  <!-- Microsoft -->
+  <rect class="ms" x="766" y="104" width="205" height="50" rx="6"/>
+  <text class="name" x="868.5" y="125.5" text-anchor="middle">Hosted sign-in</text>
+  <text class="note" x="868.5" y="142.5" text-anchor="middle">Sign-in, MFA, tokens</text>
+  <rect class="ms" x="766" y="184" width="205" height="50" rx="6"/>
+  <text class="name" x="868.5" y="205.5" text-anchor="middle">Credential management API</text>
+  <text class="note" x="868.5" y="222.5" text-anchor="middle">Passkeys, password</text>
+  <rect class="ms" x="766" y="270" width="205" height="60" rx="6"/>
+  <text class="name" x="868.5" y="296.5" text-anchor="middle">Microsoft Graph</text>
+  <text class="note" x="868.5" y="313.5" text-anchor="middle">Profile, groups, methods</text>
+
+  <!-- Calls -->
+  <path class="line" d="M175 78 H346"/>
+  <text x="200" y="71">1  Open the portal</text>
+  <path class="line" d="M175 142 H346"/>
+  <text x="200" y="135">2  Sign in</text>
+  <path class="line" d="M175 200 H346"/>
+  <text x="200" y="193">3  Passkeys, password</text>
+  <path class="line" d="M696 130 H764"/>
+  <path class="line" d="M696 208 H764"/>
+  <path class="line" d="M175 286 H764"/>
+  <text x="200" y="279">4  View profile and groups. Goes straight to Microsoft, not through your Azure.</text>
+  <path class="line" d="M175 318 H764"/>
+  <text x="200" y="311">5  Edit profile. See and remove SMS, authenticator and email methods</text>
+  <rect class="ms" x="766" y="458" width="205" height="50" rx="6"/>
+  <text class="name" x="868.5" y="479.5" text-anchor="middle">Exchange Online</text>
+  <text class="note" x="868.5" y="496.5" text-anchor="middle">One sending mailbox</text>
+  <path class="line" d="M175 446 H346"/>
+  <text x="200" y="425">6  Change</text>
+  <text x="200" y="440">username or email</text>
+  <rect class="yours" x="348" y="384" width="162" height="120" rx="6"/>
+  <text class="name" x="429" y="406" text-anchor="middle">Azure Front Door</text>
+  <text class="note" x="429" y="423" text-anchor="middle">Separate endpoint</text>
+  <rect class="guard" x="360" y="436" width="138" height="56" rx="6"/>
+  <text class="chip" x="429" y="459" text-anchor="middle">WAF (blocking)</text>
+  <text class="chip" x="429" y="477" text-anchor="middle">Known calls only</text>
+  <rect class="yours" x="552" y="384" width="144" height="120" rx="6"/>
+  <text class="name" x="624.0" y="415.0" text-anchor="middle">Identity API</text>
+  <text class="note" x="624.0" y="432.0" text-anchor="middle">Azure Functions</text>
+  <text class="note" x="624.0" y="449.0" text-anchor="middle"></text>
+  <text class="note" x="624.0" y="466.0" text-anchor="middle">Only accepts calls</text>
+  <text class="note" x="624.0" y="483.0" text-anchor="middle">from Front Door</text>
+  <path class="line" d="M510 446 H550"/>
+  <rect class="yours" x="348" y="544" width="104" height="50" rx="6"/>
+  <text class="name" x="400.0" y="565.5" text-anchor="middle">Key Vault</text>
+  <text class="note" x="400.0" y="582.5" text-anchor="middle">Signing key</text>
+  <rect class="yours" x="464" y="544" width="110" height="50" rx="6"/>
+  <text class="name" x="519.0" y="565.5" text-anchor="middle">Table storage</text>
+  <text class="note" x="519.0" y="582.5" text-anchor="middle">Codes, limits</text>
+  <rect class="yours" x="586" y="544" width="110" height="50" rx="6"/>
+  <text class="name" x="641.0" y="565.5" text-anchor="middle">App Insights</text>
+  <text class="note" x="641.0" y="582.5" text-anchor="middle">Audit events</text>
+  <path style="marker-end: none" class="line" d="M624 504 V524 M400 544 V524 H641 V544 M519 524 V544"/>
+  <path class="line-all" d="M696 408 H868 V333"/>
+  <text class="warn" x="715" y="398">Can change every user</text>
+  <path class="line" d="M696 483 H764"/>
+
+  <!-- Legend -->
+  <rect class="yours" x="20" y="633" width="24" height="18" rx="3"/>
+  <text x="52" y="646">You deploy</text>
+  <rect class="ms" x="146" y="633" width="24" height="18" rx="3"/>
+  <text x="178" y="646">Microsoft runs</text>
+  <rect class="guard" x="292" y="633" width="24" height="18" rx="3"/>
+  <text x="324" y="646">Protection</text>
+  <path class="line" d="M420 642 H458"/>
+  <text x="466" y="646">With the customer&#x27;s own token</text>
+  <path class="line-all" d="M680 642 H718"/>
+  <text x="728" y="646">With the API&#x27;s own permissions</text>
+</svg>

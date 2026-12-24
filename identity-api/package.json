@@ -1,0 +1,30 @@
+{
+    "name": "eeid-account-portal-identity-api",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Optional API that lets portal customers change their username or sign-in email",
+    "license": "MS-PL",
+    "author": "Patience0 LLC",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/patience0io/eeid-tools-account-portal.git",
+        "directory": "identity-api"
+    },
+    "type": "module",
+    "main": "src/index.js",
+    "engines": {
+        "node": ">=22.12"
+    },
+    "scripts": {
+        "start": "func start",
+        "test": "node --test test/*.test.mjs"
+    },
+    "dependencies": {
+        "@azure/data-tables": "^13.3.2",
+        "@azure/functions": "^4.17.1",
+        "@azure/identity": "^4.14.1",
+        "@azure/keyvault-certificates": "^4.11.0",
+        "@azure/keyvault-keys": "^4.11.0",
+        "jose": "^6.3.1"
+    }
+}

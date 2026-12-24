@@ -1,0 +1,24 @@
+_genAI/
+.claude/
+.cursor/
+infra/main.json
+
+# Build files
+build/
+node_modules/
+
+*.pem
+*.pfx
+*.p12
+*.key
+
+.env
+.env.local
+.env.production
+.env.*.local
+.registration-history/
+.conversion-history/
+email-previews/
+identity-api/templates/brand.json
+local.settings.json
+*.cer

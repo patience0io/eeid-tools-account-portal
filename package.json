@@ -1,0 +1,39 @@
+{
+    "name": "eeid-tools-account-portal",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Customer self-service portal for Microsoft Entra External ID",
+    "license": "MS-PL",
+    "author": "Patience0 LLC",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/patience0io/eeid-tools-account-portal.git"
+    },
+    "type": "module",
+    "engines": {
+        "node": ">=22.12"
+    },
+    "dependencies": {
+        "@azure/msal-browser": "^5.32.0",
+        "@azure/msal-react": "^5.9.1",
+        "bootstrap": "^5.3.9",
+        "react": "^19.3.1",
+        "react-bootstrap": "^2.10.2",
+        "react-dom": "^19.3.1",
+        "react-icons": "^5.7.0"
+    },
+    "devDependencies": {
+        "@fluentui/tokens": "1.0.0-alpha.25",
+        "@vitejs/plugin-react": "^6.3.1",
+        "vite": "^8.4.4"
+    },
+    "scripts": {
+        "dev": "vite",
+        "start": "vite",
+        "build": "vite build",
+        "test": "node --test scripts/check-config.test.mjs scripts/portal-helpers.test.mjs scripts/hardening.test.mjs scripts/branding.test.mjs scripts/emails.test.mjs scripts/deployments.test.mjs",
+        "preview": "vite preview",
+        "emails": "node scripts/emails.js",
+        "cors": "node cors.js"
+    }
+}

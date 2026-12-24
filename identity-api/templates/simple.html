@@ -1,0 +1,91 @@
+<!--
+  A plainer email with no card or colored tile. Copy this file to make your own, then see docs/EMAILS.md.
+  Colors in style="" are for light mode. The style blocks below change them for dark mode.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<title>{{subject}}</title>
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+</style>
+<style>
+  @media (prefers-color-scheme: dark) {
+    .logo { padding: 8px 12px !important; }
+    .page { background-color: #1f1f1f !important; }
+    .title, .name, .value, .code { color: #ffffff !important; }
+    .text { color: #e0e0e0 !important; }
+    .muted { color: #bdbdbd !important; }
+    .line { border-color: #424242 !important; }
+    .link { color: {{darkLink}} !important; }
+  }
+</style>
+<style>
+  [data-ogsb] .page { background-color: #1f1f1f !important; }
+  [data-ogsc] .title, [data-ogsc] .name, [data-ogsc] .value, [data-ogsc] .code { color: #ffffff !important; }
+  [data-ogsc] .text { color: #e0e0e0 !important; }
+  [data-ogsc] .muted { color: #bdbdbd !important; }
+  [data-ogsc] .link { color: {{darkLink}} !important; }
+</style>
+</head>
+<body class="page" bgcolor="#ffffff" style="margin:0;padding:0;background-color:#ffffff;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#ffffff;">{{preview}}</div>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;">
+<tr><td style="padding:24px 24px 32px;">
+  <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+  <tr><td style="padding:0 0 20px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{{brand}}</tr></table></td></tr>
+  <tr><td><h1 class="title" style="margin:0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;line-height:28px;font-weight:600;color:#242424;">{{title}}</h1></td></tr>
+  {{content}}
+  <tr><td style="padding:24px 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td class="muted line" style="padding:14px 0 0;border-top:1px solid #e0e0e0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:18px;color:#616161;">This is an automatic message from {{portalName}}. Need help? {{support}}</td>
+  </tr></table></td></tr>
+  </table>
+  <!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>
+
+<!-- block: logo -->
+<td class="logo" valign="middle" bgcolor="#ffffff" style="padding:6px 8px 6px 4px;background-color:#ffffff;background-image:linear-gradient(#ffffff,#ffffff);border-radius:6px;"><img src="{{src}}" width="{{width}}" height="{{height}}" alt="{{portalName}}" style="display:block;border:0;"></td>
+<td width="8" style="width:8px;font-size:0;line-height:0;">&nbsp;</td>
+<!-- end -->
+
+<!-- block: name -->
+<td class="name" valign="middle" style="font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:20px;font-weight:600;color:#242424;">{{portalName}}</td>
+<!-- end -->
+
+<!-- block: text -->
+<tr><td class="text" style="padding:12px 0 0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:21px;color:#424242;">{{text}}</td></tr>
+<!-- end -->
+
+<!-- block: code -->
+<tr><td class="code" style="padding:20px 0 0;font-family:'Cascadia Mono',Consolas,Menlo,'Courier New',monospace;font-size:28px;line-height:36px;font-weight:600;letter-spacing:4px;color:#242424;">{{code}}</td></tr>
+<tr><td class="muted" style="padding:2px 0 8px;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:18px;color:#616161;">{{note}}</td></tr>
+<!-- end -->
+
+<!-- block: details -->
+<tr><td style="padding:14px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0">{{rows}}</table></td></tr>
+<!-- end -->
+
+<!-- block: row -->
+<tr>
+  <td class="muted" valign="top" style="padding:3px 20px 3px 0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:20px;color:#616161;">{{label}}</td>
+  <td class="value" valign="top" style="padding:3px 0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:20px;color:#242424;word-break:break-word;">{{value}}</td>
+</tr>
+<!-- end -->
+
+<!-- block: notice -->
+<tr><td class="text" style="padding:16px 0 0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:21px;color:#424242;"><strong class="title" style="font-weight:600;color:#242424;">{{heading}}</strong> {{text}}</td></tr>
+<!-- end -->
+
+<!-- block: link -->
+<a class="link" href="{{href}}" style="color:{{link}};text-decoration:underline;">{{label}}</a>
+<!-- end -->

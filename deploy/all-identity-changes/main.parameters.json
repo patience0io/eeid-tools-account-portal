@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "tenantSubdomain": {
+      "value": "<tenant-name>"
+    },
+    "tenantId": {
+      "value": "<tenant-id>"
+    },
+    "customDomain": {
+      "value": "<login-domain>"
+    },
+    "corsAllowedOrigin": {
+      "value": "<portal-address>"
+    },
+    "frontDoorSkuName": {
+      "value": "Standard_AzureFrontDoor"
+    },
+    "enableWaf": {
+      "value": true
+    },
+    "wafMode": {
+      "value": "Prevention"
+    },
+    "enableManagedWafRules": {
+      "value": false
+    },
+    "enablePasswordChange": {
+      "value": true
+    },
+    "deployStaticWebApp": {
+      "value": true
+    },
+    "staticWebAppLocation": {
+      "value": "eastus2"
+    },
+    "staticWebAppSkuName": {
+      "value": "Standard"
+    },
+    "deployIdentityApi": {
+      "value": true
+    },
+    "identityApi": {
+      "value": {
+        "portalClientId": "<portal-client-id>",
+        "apiClientId": "<identity-api-client-id>",
+        "emailSender": "<sender-mailbox>",
+        "supportContact": "<support-contact>",
+        "portalName": "<portal-name>"
+      }
+    }
+  }
+}

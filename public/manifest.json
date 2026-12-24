@@ -1,0 +1,15 @@
+{
+  "short_name": "Account",
+  "name": "Account Portal for Entra External ID",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0f6cbd",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
